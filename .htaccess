@@ -1,0 +1,31 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # disable TRACK and TRACE http methods. 'RewriteEngine On' is required!
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)
+  RewriteRule .* - [F]
+
+  RewriteRule ^(.*)-(\d+).html$ library.php?controller=pjLoad&action=pjActionView&id=$2 [L,NC]
+  RewriteRule job-home.html$ library.php?controller=pjLoad&action=pjActionJobs [L,NC,QSA]
+  RewriteRule job-search.html$ library.php?controller=pjLoad&action=pjActionSearch [L,NC,QSA]
+  RewriteRule job-login.html$ library.php?controller=pjLoad&action=pjActionLogin [L,NC,QSA]
+  RewriteRule job-forgot-password.html$ library.php?controller=pjLoad&action=pjActionForgotPassword [L,NC,QSA]
+  RewriteRule job-profile.html$ library.php?controller=pjLoad&action=pjActionProfile [L,NC,QSA]
+  RewriteRule job-register.html$ library.php?controller=pjLoad&action=pjActionRegister [L,NC,QSA]
+</IfModule>
+
+Options -Indexes
+ServerSignature Off
+<IfModule mod_headers.c>
+  Header unset X-Powered-By
+</IfModule>
+
+<IfModule php5_module>
+  php_value session.cookie_httponly true
+</IfModule>
+
+<FilesMatch "\.(ttf|otf|svg|eot|woff2?)$">
+<IfModule mod_headers.c>
+Header set Access-Control-Allow-Origin "*"
+</IfModule>
+</FilesMatch>

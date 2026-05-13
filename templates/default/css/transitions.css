@@ -1,0 +1,15 @@
+/* ==========================================================================
+   #Transitions
+========================================================================== */
+#pjWrapper .pjJlBtn,
+#pjWrapper .pjJlNav a,
+#pjWrapper .pjJlLanguage .pjJlLanguageTrigger .caret,
+#pjWrapper .pjJlSort .pjJlCheckbox label,
+#pjWrapper .pjJlSort .pjJlRadio label,
+#pjWrapper .pjJlCustomCheckboxFake .fa,
+#pjWrapper .pjJlCustomRadioFake .fa,
+#pjWrapper .pjJlPagination a,
+#pjWrapper .pjJlSocials a,
+#pjWrapper .pjJlForm .form-control,
+#pjWrapper .pjJlResultsCounter a,
+#pjWrapper .pjJlFormTabs .nav-tabs a { -webkit-transition: all .5s ease-in-out; -moz-transition: all .5s ease-in-out; -ms-transition: all .5s ease-in-out; -o-transition: all .5s ease-in-out; transition: all .5s ease-in-out; }

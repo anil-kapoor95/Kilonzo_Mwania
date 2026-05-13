@@ -1,0 +1,48 @@
+<?php
+if (!defined("ROOT_PATH"))
+{
+	header("HTTP/1.1 403 Forbidden");
+	exit;
+}
+class pjApplicationModel extends pjAppModel
+{
+	protected $primaryKey = 'id';
+	
+	protected $table = 'applications';
+	
+	protected $schema = array(
+		array('name' => 'id', 'type' => 'int', 'default' => ':NULL'),
+		array('name' => 'job_id', 'type' => 'int', 'default' => ':NULL'),
+		array('name' => 'employee_id', 'type' => 'int', 'default' => ':NULL'),
+		array('name' => 'email', 'type' => 'varchar', 'default' => ':NULL'),
+		array('name' => 'fname', 'type' => 'varchar', 'default' => ':NULL'),
+		array('name' => 'lname', 'type' => 'varchar', 'default' => ':NULL'),
+		array('name' => 'created', 'type' => 'datetime', 'default' => ':NOW()'),
+		array('name' => 'status', 'type' => 'enum', 'default' => 'T')
+	);
+	
+	protected $validate = array(
+		'rules' => array(
+			'email' => array(
+				'pjActionEmail' => true,
+				'pjActionRequired' => true,
+				'pjActionNotEmpty' => true
+			),
+			'fname' => array(
+				'pjActionRequired' => true,
+				'pjActionNotEmpty' => true
+			),
+			'lname' => array(
+				'pjActionRequired' => true,
+				'pjActionNotEmpty' => true
+			),
+			'status' => 'pjActionRequired'
+		)
+	);
+
+	public static function factory($attr=array())
+	{
+		return new pjApplicationModel($attr);
+	}
+}
+?>
