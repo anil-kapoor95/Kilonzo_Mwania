@@ -157,6 +157,20 @@ $front_err = _pj__('front_error', true);
 										</dl>
 										<?php
 									}
+									/* ORIGINAL DOCUMENT */
+									if (!empty($tpl['arr']['original_document']))
+									{
+										?>
+										<dl>
+											<dt><?php _pj__('lblOriginalDocument'); ?></dt>
+											<dd>
+												<a href="<?php echo pjSanitize::html($tpl['arr']['original_document']); ?>" target="_blank">
+													<?php _pj__('front_click_here'); ?>
+												</a>
+											</dd>
+										</dl>
+										<?php
+									}
 									if ($tpl['arr']['expired_show'] == 'T')
 									{
 										?>

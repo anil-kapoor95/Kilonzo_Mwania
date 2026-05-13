@@ -187,6 +187,33 @@ if (isset($tpl['status']))
 							<input type="text" name="job_salary" id="job_salary" value="<?php echo pjSanitize::html($tpl['arr']['job_salary']);?>" class="pj-form-field w150" />
 						</span>
 					</p>
+					<?php
+						foreach ($tpl['lp_arr'] as $v)
+						{
+							?>
+							<p class="pj-multilang-wrap"
+							data-index="<?php echo $v['id']; ?>"
+							style="display: <?php echo (int) $v['is_default'] === 0 ? 'none' : NULL; ?>">
+
+								<label class="title"><?php _pj__('lblOriginalDocument'); ?></label>
+
+								<span class="inline_block">
+									<input type="text"
+										name="i18n[<?php echo $v['id']; ?>][original_document]"
+										class="pj-form-field w400"
+										value="<?php echo pjSanitize::html(@$tpl['arr']['i18n'][$v['id']]['original_document']); ?>" />
+
+									<?php if ((int) $tpl['option_arr']['o_multi_lang'] === 1 && count($tpl['lp_arr']) > 1) : ?>
+										<span class="pj-multilang-input">
+											<img src="<?php echo PJ_INSTALL_URL . PJ_FRAMEWORK_LIBS_PATH . 'pj/img/flags/' . $v['file']; ?>" alt="" />
+										</span>
+									<?php endif; ?>
+								</span>
+							</p>
+							<?php
+						}
+					?>
+
 					<p>
 						<label class="title"><?php _pj__('lblType'); ?></label>
 						<span class="inline_block" id="boxType">
